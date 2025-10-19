@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portal oficial de la Lexington Soccer League - Calendario, resultados, estadísticas y noticias de Primera y Segunda División">
+    <meta name="keywords" content="Lexington, Soccer, Fútbol, Liga, Nebraska, Deportes">
+    <title>Lexington Soccer League - Portal Oficial</title>
+    <link rel="icon" href="https://i.imgur.com/5tAbbQ4.png" type="image/png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #e8e8e8;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%);
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* Skip Navigation */
+        .skip-nav {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #d4af37;
+            color: #000;
+            padding: 8px;
+            text-decoration: none;
+            z-index: 100;
+            font-weight: bold;
+        }
+
+        .skip-nav:focus {
+            top: 0;
+        }
+
+        header {
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+            color: #d4af37;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
+            border-bottom: 2px solid #d4af37;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #d4af37;
+            letter-spacing: 2px;
+        }
+
+        .logo-subtitle {
+            font-size: 0.8rem;
+            color: #c5a556;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: #d4af37;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        nav a:hover,
+        nav a:focus {
+            color: #ffd700;
+            outline: 2px solid #ffd700;
+            outline-offset: 4px;
+        }
+
+        .hero {
+            margin-top: 80px;
+            background: linear-gradient(135deg, rgba(0,0,0,0.9) 0%, rgba(26,26,26,0.9) 100%);
+            color: #d4af37;
+            padding: 6rem 2rem 4rem;
+            text-align: center;
+            border-bottom: 3px solid #d4af37;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 3px;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #c5a556;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            role: tablist;
+        }
+
+        .tab-btn {
+            padding: 1rem 1.5rem;
+            background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
+            border: 2px solid #d4af37;
+            color: #d4af37;
+            cursor: pointer;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            transition: all 0.3s;
+            will-change: transform;
+        }
+
+        .tab-btn:hover,
+        .tab-btn:focus {
+            background: linear-gradient(135deg, #d4af37 0%, #b8941e 100%);
+            color: #000;
+            transform: translateY(-3px);
+            outline: 3px solid #ffd700;
+            outline-offset: 2px;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #d4af37 0%, #b8941e 100%);
+            color: #000;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        h2 {
+            color: #d4af37;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+
+        .info-section {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .info-section h3 {
+            color: #d4af37;
+            margin-bottom: 1rem;
+        }
+
+        .info-section p {
+            color: #c5a556;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .video-card {
+            background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            cursor: pointer;
+            will-change: transform;
+        }
+
+        .video-card:hover,
+        .video-card:focus-within {
+            transform: translateY(-5px);
+            border-color: #d4af37;
+        }
+
+        .video-thumbnail {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            font-size: 3rem;
+            color: #d4af37;
+        }
+
+        .play-icon {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: rgba(212, 175, 55, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #000;
+        }
+
+        .video-info {
+            padding: 1rem;
+        }
+
+        .video-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #d4af37;
+            margin-bottom: 0.5rem;
+        }
+
+        .video-description {
+            color: #c5a556;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .video-meta {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            height: 200px;
+            background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #d4af37;
+            will-change: transform;
+        }
+
+        .gallery-item:hover,
+        .gallery-item:focus {
+            transform: scale(1.05);
+            border-color: #d4af37;
+        }
+
+        .match-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+            transition: all 0.3s;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            will-change: transform;
+        }
+
+        .match-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(212, 175, 55, 0.3);
+            border-color: #d4af37;
+        }
+
+        .match-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .match-date {
+            color: #c5a556;
+            font-size: 0.9rem;
+        }
+
+        .match-status {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .status-finalizado {
+            background: #28a745;
+            color: white;
+        }
+
+        .status-proximo {
+            background: #007bff;
+            color: white;
+        }
+
+        .status-en-vivo {
+            background: #dc3545;
+            color: white;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .match-teams {
+            display: grid;
+            grid-template-columns: 2fr auto 2fr;
+            align-items: center;
+            gap: 2rem;
+            text-align: center;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .team {
+            font-weight: bold;
+            color: #d4af37;
+        }
+
+        .score {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ffd700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+
+        .match-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #c5a556;
+            font-size: 0.9rem;
+        }
+
+        .info-icon {
+            color: #d4af37;
+            font-size: 1.1rem;
+        }
+
+        .division-selector {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .division-btn {
+            padding: 0.8rem 2rem;
+            background: #1a1a1a;
+            border: 2px solid #d4af37;
+            color: #d4af37;
+            cursor: pointer;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .division-btn:hover,
+        .division-btn:focus {
+            background: #d4af37;
+            color: #000;
+            outline: 3px solid #ffd700;
+            outline-offset: 2px;
+        }
+
+        .division-btn.active {
+            background: #d4af37;
+            color: #000;
+        }
+
+        .jornada-title {
+            color: #d4af37;
+            font-size: 1.3rem;
+            margin: 2rem 0 1rem;
+            text-align: center;
+            padding: 0.8rem;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.2) 0%, rgba(212, 175, 55, 0.05) 100%);
+            border-left: 4px solid #d4af37;
+            border-radius: 5px;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+            color: #d4af37;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            border-top: 2px solid #d4af37;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .container {
+                padding: 1.5rem;
+            }
+
+            .match-teams {
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 0.5rem;
+            }
+
+            .tabs {
+                gap: 0.5rem;
+            }
+
+            .tab-btn {
+                padding: 0.8rem 1rem;
+                font-size: 0.85rem;
+            }
+
+            .match-teams {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .score {
+                font-size: 1.5rem;
+            }
+
+            .video-grid,
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 4rem 1rem 2rem;
+            }
+
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .info-section {
+                padding: 1.5rem;
+            }
+
+            .video-grid,
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .match-info {
+                grid-template-columns: 1fr;
+            }
+
+            .division-selector {
+                flex-direction: column;
+            }
+
+            .division-btn {
+                width: 100%;
+            }
+        }
+
+        /* Menu Hamburguesa */
+        .menu-toggle {
+            display: none;
+            background: #d4af37;
+            border: none;
+            color: #000;
+            font-size: 1.5rem;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            nav ul {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul.show {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-nav">Saltar al contenido</a>
+
+    <header>
+        <nav role="navigation" aria-label="Navegación principal">
+            <div class="logo-text">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <img src="https://i.postimg.cc/McNQzZhC/Whats-App-Image-2025-10-18-at-19-36-20-7a34e6ef.jpg" 
+                         style="width: 60px; height: 60px; filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.5)); object-fit: contain;" 
+                         alt="Logo Lexington Soccer League">
+                    <div>
+                        <div class="logo-title">LEXINGTON</div>
+                        <div class="logo-subtitle">SOCCER LEAGUE</div>
+                    </div>
+                </div>
+            </div>
+            <button class="menu-toggle" onclick="toggleMenu()" aria-label="Abrir menú">☰</button>
+            <ul id="main-menu">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#calendario">Calendario</a></li>
+                <li><a href="#estadisticas">Estadísticas</a></li>
+                <li><a href="#noticias">Noticias</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div style="width: 150px; height: 150px; margin: 0 auto 2rem; background: linear-gradient(135deg, #d4af37 0%, #b8941e 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 5rem; box-shadow: 0 0 40px rgba(212, 175, 55, 0.6); animation: logoFloat 3s ease-in-out infinite;">
+            ⚽
+        </div>
+        <h1>LEXINGTON SOCCER LEAGUE</h1>
+        <p>Portal Oficial - Primera y Segunda División</p>
+    </section>
+
+    <main id="main-content" class="container">
+        <div class="tabs" role="tablist">
+            <button class="tab-btn active" 
+                    role="tab" 
+                    aria-selected="true" 
+                    aria-controls="bienvenida"
+                    tabindex="0"
+                    onclick="showTab('bienvenida', this)">
+                Inicio
+            </button>
+            <button class="tab-btn" 
+                    role="tab" 
+                    aria-selected="false" 
+                    aria-controls="calendario"
+                    tabindex="-1"
+                    onclick="showTab('calendario', this)">
+                Calendario
+            </button>
+            <button class="tab-btn" 
+                    role="tab" 
+                    aria-selected="false" 
+                    aria-controls="estadisticas"
+                    tabindex="-1"
+                    onclick="showTab('estadisticas', this)">
+                Estadísticas
+            </button>
+            <button class="tab-btn" 
+                    role="tab" 
+                    aria-selected="false" 
+                    aria-controls="multimedia"
+                    tabindex="-1"
+                    onclick="showTab('multimedia', this)">
+                Multimedia
+            </button>
+            <button class="tab-btn" 
+                    role="tab" 
+                    aria-selected="false" 
+                    aria-controls="noticias"
+                    tabindex="-1"
+                    onclick="showTab('noticias', this)">
+                Noticias
+            </button>
+            <button class="tab-btn" 
+                    role="tab" 
+                    aria-selected="false" 
+                    aria-controls="informacion"
+                    tabindex="-1"
+                    onclick="showTab('informacion', this)">
+                Información
+            </button>
+        </div>
+
+        <div id="bienvenida" class="tab-content active" role="tabpanel">
+            <h2>BIENVENIDOS A LA LEXINGTON SOCCER LEAGUE</h2>
+            <div class="info-section">
+                <h3>Temporada 2025 en Curso</h3>
+                <p>
+                    Bienvenidos al portal oficial de la Lexington Soccer League. Aquí encontrarás toda la información 
+                    sobre nuestras dos divisiones, calendarios de partidos, estadísticas de jugadores y equipos, 
+                    noticias y mucho más.
+                </p>
+                <p>
+                    Nuestra liga está comprometida con promover el fútbol de calidad y los valores deportivos en 
+                    nuestra comunidad. Con 9 equipos en Primera División y 13 en Segunda División, ofrecemos 
+                    competencia de alto nivel cada fin de semana.
+                </p>
+            </div>
+
+            <div class="info-section">
+                <h3>Últimas Noticias</h3>
+                <p><strong>Jalapa mantiene el liderato:</strong> El equipo jalapaneco continúa invicto en la Primera División con 23 puntos.</p>
+                <p><strong>Los Toros dominan en Segunda:</strong> El equipo puntero de Segunda División suma 23 puntos y se perfila como favorito para el ascenso.</p>
+            </div>
+
+            <div class="info-section">
+                <h3>Próximos Partidos Destacados</h3>
+                <p><strong>Primera División:</strong></p>
+                <p>Suchitepéquez vs Villachuato - Domingo 20:00</p>
+                <p>Los Potros de Barillas vs Jalapa - Domingo 20:00</p>
+                <p><strong>Segunda División:</strong></p>
+                <p>Tigres del Jumay vs Las Trochas FC - Domingo 14:00</p>
+                <p>Monarcas vs Quiché - Domingo 16:00</p>
+            </div>
+        </div>
+
+        <div id="calendario" class="tab-content" role="tabpanel">
+            <h2>CALENDARIO Y RESULTADOS</h2>
+            
+            <div class="division-selector">
+                <button class="division-btn active" 
+                        aria-pressed="true"
+                        onclick="showDivision('primera', this)">
+                    Primera División
+                </button>
+                <button class="division-btn" 
+                        aria-pressed="false"
+                        onclick="showDivision('segunda', this)">
+                    Segunda División
+                </button>
+            </div>
+
+            <div id="calendario-primera" class="division-content">
+                <h3 class="jornada-title">JORNADA 10 - EN CURSO</h3>
+                
+                <div class="match-card">
+                    <div class="match-header">
+                        <span class="match-date">📅 Sábado, 25 de Octubre 2025 - 18:00</span>
+                        <span class="match-status status-finalizado">FINALIZADO</span>
+                    </div>
+                    <div class="match-teams">
+                        <span class="team">Jalapa</span>
+                        <span class="score">3 - 2</span>
+                        <span class="team">Las Trochas</span>
+                    </div>
+                    <div class="match-info">
+                        <div class="info-item">
+                            <span class="info-icon">🏟️</span>
+                            <span>Estadio Municipal</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">👥</span>
+                            <span>Asistencia: 2,500</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">⚽</span>
+                            <span>Goles: C. Mendoza (2), L. Ramírez</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">🟨</span>
+                            <span>Tarjetas: 3 amarillas</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="match-card">
+                    <div class="match-header">
+                        <span class="match-date">📅 Sábado, 25 de Octubre 2025 - 20:00</span>
+                        <span class="match-status status-finalizado">FINALIZADO</span>
+                    </div>
+                    <div class="match-teams">
+                        <span class="team">Honduras Juniors</span>
+                        <span class="score">1 - 1</span>
+                        <span class="team">Guanajuato</span>
+                    </div>
+                    <div class="match-info">
+                        <div class="info-item">
+                            <span class="info-icon">🏟️</span>
+                            <span>Estadio Hondureño</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">👥</span>
+                            <span>Asistencia: 3,200</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">⚽</span>
+                            <span>Goles: M. Hernández, J. García</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">🟨</span>
+                            <span>Tarjetas: 2 amarillas</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="match-card">
+                    <div class="match-header">
+                        <span class="match-date">📅 Domingo, 26 de Octubre 2025 - 16:00</span>
+                        <span class="match-status status-finalizado">FINALIZADO</span>
+                    </div>
+                    <div class="match-teams">
+                        <span class="team">Juanacatán</span>
+                        <span class="score">2 - 0</span>
+                        <span class="team">Hooligans</span>
+                    </div>
+                    <div class="match-info">
+                        <div class="info-item">
+                            <span class="info-icon">🏟️</span>
+                            <span>Campo Juanacatán</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">👥</span>
+                            <span>Asistencia: 1,800</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">⚽</span>
+                            <span>Goles: D. Morales (2)</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">🟨</span>
+                            <span>Tarjetas: 4 amarillas, 1 roja</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="match-card">
+                    <div class="match-header">
+                        <span class="match-date">📅 Domingo, 26 de Octubre 2025 - 18:00</span>
+                        <span class="match-status status-proximo">PRÓXIMO</span>
+                    </div>
+                    <div class="match-teams">
+                        <span class="team">Suchitepéquez</span>
+                        <span class="score">VS</span>
+                        <span class="team">Villachuato</span>
+                    </div>
+                    <div class="match-info">
+                        <div class="info-item">
+                            <span class="info-icon">🏟️</span>
+                            <span>Estadio Suchitepéquez</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">🎫</span>
+                            <span>Entradas disponibles</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">📺</span>
+                            <span>Transmisión en vivo</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">🌙</span>
+                            <span>Partido nocturno</span>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="jornada-title">JORNADA 9 - COMPLETADA</h3>
+
+                <div class="match-card">
+                    <div class="match-header">
+                        <span class="match-date">📅 Sábado, 18 de Octubre 2025</span>
+                        <span class="match-status status-finalizado">FINALIZADO</span>
+                    </div>
+                    <div class="match-teams">
+                        <span class="team">Jalapa</span>
+                        <span class="score">2 - 1</span>
+                        <span class="team">Hooligans</span>
+                    </div>
+                    <div class="match-info">
+                        <div class="info-item">
+                            <span class="info-icon">⚽</span>
+                            <span>Goles: C. Mendoza, A. López</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">👥</span>
+                            <span>Asistencia: 2,800</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="match-card">
+                    <div class="match-header">
+                        <span class="match-date">📅 Domingo, 19 de Octubre 2025</span>
+                        <span class="match-status status-finalizado">FINALIZADO</span>
+                    </div>
+                    <div class="match-teams">
+                        <span class="team">Guanajuato</span>
+                        <span class="score">3 - 2</span>
+                        <span class="team">Las Trochas</span>
+                    </div>
+                    <div class="match-info">
+                        <div class="info-item">
+                            <span class="info-icon">⚽</span>
+                            <span>Goles: J. García (2), L. Ramírez</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">👥</span>
+                            <span>Asistencia: 2,100</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="calendario-segunda" class="division-content" style="display: none;">
+                <h3 class="jornada-title">JORNADA 10 - EN CURSO</h3>
+                
+                <div class="match-card">
+                    <div class="match-header">
+                        <span class="match-date">📅 Sábado, 25 de Octubre 2025 - 14:00</span>
+                        <span class="match-status status-finalizado">FINALIZADO</span>
+                    </div>
+                    <div class="match-teams">
+                        <span class="team">Los Toros</span>
+                        <span class="score">2 - 1</span>
+                        <span class="team">Outsiders</span>
+                    </div>
+                    <div class="match-info">
+                        <div class="info-item">
+                            <span class="info-icon">🏟️</span>
+                            <span>Estadio Los Toros</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">👥</span>
+                            <span>Asistencia: 1,900</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">⚽</span>
+                            <span>Goles: P. Castillo (2), F. Reyes</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">🟨</span>
+                            <span>Tarjetas: 5 amarillas</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="match-card">
+                    <div class="match-header">
+                        <span class="match-date">📅 Sábado, 25 de Octubre 2025 - 16:00</span>
+                        <span class="match-status status-finalizado">FINALIZADO</span>
+                    </div>
+                    <div class="match-teams">
+                        <span class="team">Real Comiteca</span>
+                        <span class="score">3 - 3</span>
+                        <span class="team">Los Costeños</span>
+                    </div>
+                    <div class="match-info">
+                        <div class="info-item">
+                            <span class="info-icon">🏟️</span>
+                            <span>Campo Real Comiteca</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">👥</span>
+                            <span>Asistencia: 1,600</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">⚽</span>
+                            <span>Partidazo con 6 goles</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">🟨</span>
+                            <span>Tarjetas: 3 amarillas</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="match-card">
+                    <div class="match-header">
+                        <span class="match-date">📅 Domingo, 26 de Octubre 2025 - 12:00</span>
+                        <span class="match-status status-finalizado">FINALIZADO</span>
+                    </div>
+                    <div class="match-teams">
+                        <span class="team">Guanajuato Juniors</span>
+                        <span class="score">1 - 0</span>
+                        <span class="team">Guanajuato Rocks</span>
+                    </div>
+                    <div class="match-info">
+                        <div class="info-item">
+                            <span class="info-icon">🏟️</span>
+                            <span>Estadio Guanajuato</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">👥</span>
+                            <span>Asistencia: 2,200</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">⚽</span>
+                            <span>Gol: R. Sánchez</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">🔥</span>
+                            <span>Derbi local</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="match-card">
+                    <div class="match-header">
+                        <span class="match-date">📅 Domingo, 26 de Octubre 2025 - 14:00</span>
+                        <span class="match-status status-proximo">PRÓXIMO</span>
+                    </div>
+                    <div class="match-teams">
+                        <span class="team">Tigres del Jumay</span>
+                        <span class="score">VS</span>
+                        <span class="team">Las Trochas FC</span>
+                    </div>
+                    <div class="match-info">
+                        <div class="info-item">
+                            <span class="info-icon">🏟️</span>
+                            <span>Estadio Tigres</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">🎫</span>
+                            <span>Entradas disponibles</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">📺</span>
+                            <span>Transmisión en vivo</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">☀️</span>
+                            <span>Clima: Parcialmente nublado</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="match-card">
+                    <div class="match-header">
+                        <span class="match-date">📅 Domingo, 26 de Octubre 2025 - 16:00</span>
+                        <span class="match-status status-proximo">PRÓXIMO</span>
+                    </div>
+                    <div class="match-teams">
+                        <span class="team">Monarcas</span>
+                        <span class="score">VS</span>
+                        <span class="team">Quiché</span>
+                    </div>
+                    <div class="match-info">
+                        <div class="info-item">
+                            <span class="info-icon">🏟️</span>
+                            <span>Estadio Monarcas</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">🎫</span>
+                            <span>Entradas disponibles</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">📺</span>
+                            <span>Transmisión en vivo</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">⚡</span>
+                            <span>Partido clave</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="estadisticas" class="tab-content" role="tabpanel">
+            <h2>ESTADÍSTICAS</h2>
+            
+            <div class="info-section">
+                <h3>Goleadores - Primera División</h3>
+                <p>1. Carlos Mendoza (Jalapa) - 18 goles</p>
+                <p>2. Miguel Hernández (Honduras Juniors) - 15 goles</p>
+                <p>3. José García (Guanajuato) - 14 goles</p>
+                <p>4. Luis Ramírez (Las Trochas) - 12 goles</p>
+                <p>5. Diego Morales (Juanacatán) - 11 goles</p>
+            </div>
+
+            <div class="info-section">
+                <h3>Goleadores - Segunda División</h3>
+                <p>1. Pablo Castillo (Los Toros) - 16 goles</p>
+                <p>2. Marcos Vega (Real Comiteca) - 14 goles</p>
+                <p>3. Raúl Sánchez (Guanajuato Juniors) - 13 goles</p>
+                <p>4. Jorge Medina (Los Costeños) - 12 goles</p>
+                <p>5. Andrés Cruz (Tigres del Jumay) - 11 goles</p>
+            </div>
+
+            <div class="info-section">
+                <h3>Tabla de Posiciones - Primera División</h3>
+                <p>1. Jalapa - 23 pts</p>
+                <p>2. Honduras Juniors - 21 pts</p>
+                <p>3. Guanajuato - 20 pts</p>
+                <p>4. Juanacatán - 18 pts</p>
+                <p>5. Las Trochas - 17 pts</p>
+            </div>
+
+            <div class="info-section">
+                <h3>Tabla de Posiciones - Segunda División</h3>
+                <p>1. Los Toros - 23 pts</p>
+                <p>2. Real Comiteca - 21 pts</p>
+                <p>3. Guanajuato Juniors - 20 pts</p>
+                <p>4. Tigres del Jumay - 19 pts</p>
+                <p>5. Los Costeños - 18 pts</p>
+            </div>
+        </div>
+
+        <div id="multimedia" class="tab-content" role="tabpanel">
+            <h2>VIDEOS Y MULTIMEDIA</h2>
+            
+            <div class="info-section">
+                <h3>Destacados de la Jornada</h3>
+                <div class="video-grid">
+                    <div class="video-card" tabindex="0">
+                        <div class="video-thumbnail">
+                            ⚽
+                            <div class="play-icon">▶</div>
+                        </div>
+                        <div class="video-info">
+                            <div class="video-title">Mejores Goles - Jornada 9</div>
+                            <div class="video-description">Los goles más espectaculares de la jornada</div>
+                            <div class="video-meta">
+                                <span>👁 1.2K vistas</span>
+                                <span>📅 Hace 2 días</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="video-card" tabindex="0">
+                        <div class="video-thumbnail">
+                            🏆
+                            <div class="play-icon">▶</div>
+                        </div>
+                        <div class="video-info">
+                            <div class="video-title">Jalapa vs Las Trochas - Resumen</div>
+                            <div class="video-description">Resumen completo del partidazo</div>
+                            <div class="video-meta">
+                                <span>👁 2.5K vistas</span>
+                                <span>📅 Hace 3 días</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="video-card" tabindex="0">
+                        <div class="video-thumbnail">
+                            🎯
+                            <div class="play-icon">▶</div>
+                        </div>
+                        <div class="video-info">
+                            <div class="video-title">Jugadas Destacadas - Segunda</div>
+                            <div class="video-description">Los Toros vs Real Comiteca</div>
+                            <div class="video-meta">
+                                <span>👁 890 vistas</span>
+                                <span>📅 Hace 4 días</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="video-card" tabindex="0">
+                        <div class="video-thumbnail">
+                            ⭐
+                            <div class="play-icon">▶</div>
+                        </div>
+                        <div class="video-info">
+                            <div class="video-title">Entrevista - Carlos Mendoza</div>
+                            <div class="video-description">El goleador de Jalapa habla</div>
+                            <div class="video-meta">
+                                <span>👁 1.8K vistas</span>
+                                <span>📅 Hace 5 días</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="video-card" tabindex="0">
+                        <div class="video-thumbnail">
+                            🔥
+                            <div class="play-icon">▶</div>
+                        </div>
+                        <div class="video-info">
+                            <div class="video-title">Atajadas Imposibles</div>
+                            <div class="video-description">Los mejores guardametas</div>
+                            <div class="video-meta">
+                                <span>👁 950 vistas</span>
+                                <span>📅 Hace 1 semana</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="video-card" tabindex="0">
+                        <div class="video-thumbnail">
+                            📺
+                            <div class="play-icon">▶</div>
+                        </div>
+                        <div class="video-info">
+                            <div class="video-title">Análisis Táctico</div>
+                            <div class="video-description">Honduras Juniors al detalle</div>
+                            <div class="video-meta">
+                                <span>👁 670 vistas</span>
+                                <span>📅 Hace 1 semana</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h3>Galería de Fotos</h3>
+                <div class="gallery-grid">
+                    <div class="gallery-item" tabindex="0" aria-label="Foto de partido">📷</div>
+                    <div class="gallery-item" tabindex="0" aria-label="Estadio">🏟️</div>
+                    <div class="gallery-item" tabindex="0" aria-label="Afición">👥</div>
+                    <div class="gallery-item" tabindex="0" aria-label="Acción">⚡</div>
+                    <div class="gallery-item" tabindex="0" aria-label="Fair play">🤝</div>
+                    <div class="gallery-item" tabindex="0" aria-label="Celebración">🎊</div>
+                    <div class="gallery-item" tabindex="0" aria-label="Jugada destacada">🌟</div>
+                    <div class="gallery-item" tabindex="0" aria-label="Premiación">🏅</div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h3>Síguenos en Redes Sociales</h3>
+                <p style="text-align: center; margin-bottom: 1rem;">Para más contenido exclusivo y transmisiones en vivo</p>
+                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                    <a href="#facebook" style="padding: 0.8rem 1.5rem; background: #d4af37; color: #000; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; text-decoration: none; display: inline-block;">
+                        📘 Facebook
+                    </a>
+                    <a href="#instagram" style="padding: 0.8rem 1.5rem; background: #d4af37; color: #000; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; text-decoration: none; display: inline-block;">
+                        📸 Instagram
+                    </a>
+                    <a href="#twitter" style="padding: 0.8rem 1.5rem; background: #d4af37; color: #000; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; text-decoration: none; display: inline-block;">
+                        🐦 Twitter
+                    </a>
+                    <a href="#youtube" style="padding: 0.8rem 1.5rem; background: #d4af37; color: #000; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; text-decoration: none; display: inline-block;">
+                        ▶️ YouTube
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div id="noticias" class="tab-content" role="tabpanel">
+            <h2>NOTICIAS</h2>
+            
+            <div class="info-section">
+                <h3>Jalapa se mantiene líder invicto</h3>
+                <p><strong>19 de Octubre, 2025</strong></p>
+                <p>
+                    El equipo jalapaneco continúa su impresionante racha en la Primera División tras vencer 
+                    3-2 a Las Trochas. Con esta victoria, Jalapa suma 23 puntos y mantiene su liderato con 
+                    3 jornadas por disputar. Carlos Mendoza anotó un doblete.
+                </p>
+            </div>
+
+            <div class="info-section">
+                <h3>Honduras Juniors empata y mantiene el segundo lugar</h3>
+                <p><strong>18 de Octubre, 2025</strong></p>
+                <p>
+                    En un partido cerrado, Honduras Juniors igualó 1-1 ante Guanajuato en casa. A pesar del 
+                    empate, el conjunto hondureño se mantiene en la segunda posición con 21 puntos.
+                </p>
+            </div>
+
+            <div class="info-section">
+                <h3>Los Toros arrasan en Segunda División</h3>
+                <p><strong>15 de Octubre, 2025</strong></p>
+                <p>
+                    El equipo puntero de la Segunda División demostró por qué es el favorito para ascender, 
+                    goleando 4-0 a Outsiders. Pablo Castillo anotó un hat-trick y se mantiene como máximo 
+                    artillero con 16 goles.
+                </p>
+            </div>
+        </div>
+
+        <div id="informacion" class="tab-content" role="tabpanel">
+            <h2>INFORMACIÓN INSTITUCIONAL</h2>
+
+            <div class="info-section">
+                <h3>Sobre la Liga</h3>
+                <p>
+                    La Lexington Soccer League es la principal competición de fútbol en nuestra región, 
+                    fundada con el objetivo de promover el deporte y la sana competencia.
+                </p>
+            </div>
+
+            <div class="info-section">
+                <h3>Contacto</h3>
+                <p><strong>Email:</strong> info@lexingtonsoccer.com</p>
+                <p><strong>Teléfono:</strong> +1 (555) 123-4567</p>
+                <p><strong>Dirección:</strong> 123 Soccer Street, Lexington, NE</p>
+                <p><strong>Horario:</strong> Lun - Vie: 9:00 - 18:00</p>
+            </div>
+
+            <div class="info-section">
+                <h3>Equipos Primera División</h3>
+                <p>1. Jalapa | 2. Las Trochas | 3. Honduras Juniors | 4. Guanajuato | 5. Juanacatán</p>
+                <p>6. Hooligans | 7. Suchitepéquez | 8. Villachuato | 9. Los Potros de Barillas</p>
+            </div>
+
+            <div class="info-section">
+                <h3>Equipos Segunda División</h3>
+                <p>1. Los Toros | 2. Outsiders | 3. Real Comiteca | 4. Los Costeños | 5. Guanajuato Juniors</p>
+                <p>6. Guanajuato Rocks | 7. Tigres del Jumay | 8. Las Trochas FC | 9. Monarcas | 10. Quiché</p>
+                <p>11. Guerreros | 12. Suchi Juniors | 13. Los Potros de Barillas B</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Lexington Soccer League. Todos los derechos reservados.</p>
+        <p style="margin-top: 0.5rem; opacity: 0.8;">Pasión por el Fútbol</p>
+    </footer>
+
+    <script>
+        // Función mejorada con manejo de errores y parámetros correctos
+        function showTab(tabName, button) {
+            try {
+                const tabs = document.querySelectorAll('.tab-content');
+                const buttons = document.querySelectorAll('.tab-btn');
+                
+                if (!tabs.length || !buttons.length) {
+                    console.error('No se encontraron pestañas o botones');
+                    return;
+                }
+                
+                tabs.forEach(tab => {
+                    tab.classList.remove('active');
+                    tab.setAttribute('aria-hidden', 'true');
+                });
+                
+                buttons.forEach(btn => {
+                    btn.classList.remove('active');
+                    btn.setAttribute('aria-selected', 'false');
+                    btn.setAttribute('tabindex', '-1');
+                });
+                
+                const activeTab = document.getElementById(tabName);
+                if (activeTab) {
+                    activeTab.classList.add('active');
+                    activeTab.setAttribute('aria-hidden', 'false');
+                }
+                
+                if (button) {
+                    button.classList.add('active');
+                    button.setAttribute('aria-selected', 'true');
+                    button.setAttribute('tabindex', '0');
+                }
+            } catch (error) {
+                console.error('Error al cambiar de pestaña:', error);
+            }
+        }
+
+        // Función mejorada para cambiar divisiones
+        function showDivision(division, button) {
+            try {
+                const primera = document.getElementById('calendario-primera');
+                const segunda = document.getElementById('calendario-segunda');
+                const buttons = document.querySelectorAll('.division-btn');
+                
+                if (!primera || !segunda) {
+                    console.error('No se encontraron los contenedores de división');
+                    return;
+                }
+                
+                buttons.forEach(btn => {
+                    btn.classList.remove('active');
+                    btn.setAttribute('aria-pressed', 'false');
+                });
+                
+                if (button) {
+                    button.classList.add('active');
+                    button.setAttribute('aria-pressed', 'true');
+                }
+                
+                if (division === 'primera') {
+                    primera.style.display = 'block';
+                    segunda.style.display = 'none';
+                } else {
+                    primera.style.display = 'none';
+                    segunda.style.display = 'block';
+                }
+            } catch (error) {
+                console.error('Error al cambiar de división:', error);
+            }
+        }
+
+        // Función para el menú móvil
+        function toggleMenu() {
+            try {
+                const menu = document.getElementById('main-menu');
+                if (menu) {
+                    menu.classList.toggle('show');
+                }
+            } catch (error) {
+                console.error('Error al abrir menú:', error);
+            }
+        }
+
+        // Navegación por teclado para tabs
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            
+            tabButtons.forEach((button, index) => {
+                button.addEventListener('keydown', function(e) {
+                    let newIndex;
+                    
+                    if (e.key === 'ArrowRight') {
+                        e.preventDefault();
+                        newIndex = (index + 1) % tabButtons.length;
+                        tabButtons[newIndex].focus();
+                        tabButtons[newIndex].click();
+                    } else if (e.key === 'ArrowLeft') {
+                        e.preventDefault();
+                        newIndex = (index - 1 + tabButtons.length) % tabButtons.length;
+                        tabButtons[newIndex].focus();
+                        tabButtons[newIndex].click();
+                    } else if (e.key === 'Home') {
+                        e.preventDefault();
+                        tabButtons[0].focus();
+                        tabButtons[0].click();
+                    } else if (e.key === 'End') {
+                        e.preventDefault();
+                        tabButtons[tabButtons.length - 1].focus();
+                        tabButtons[tabButtons.length - 1].click();
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">📺</span>
+                            <span>Transmisión en vivo</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">☀️</span>
+                            <span>Clima: Soleado 25°C</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="match-card">
+                    <div class="match-header">
+                        <span class="match-date">📅 Domingo, 26 de Octubre 2025 - 20:00</span>
+                        <span class="match-status status-proximo">PRÓXIMO</span>
+                    </div>
+                    <div class="match-teams">
+                        <span class="team">Los Potros de Barillas</span>
+                        <span class="score">VS</span>
+                        <span class="team">Jalapa</span>
+                    </div>
+                    <div class="match-info">
+                        <div class="info-item">
+                            <span class="info-icon">🏟️</span>
+                            <span>Estadio Los Potros</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">🎫</span>
+                            <span>Entradas disponibles</span>
